@@ -614,6 +614,7 @@ body.faq-only.faq-light .empty-state { color: var(--text-muted); }
     <div class="form-grid three">
       <div class="form-field"><label>Date</label>
         <select id="f-date">
+          <option value="Weekend Activities">Weekend Activities</option>
           <option value="Thursday, April 29">Thursday, April 29</option>
           <option value="Friday, April 30">Friday, April 30</option>
           <option value="Saturday, May 1">Saturday, May 1</option>
@@ -857,10 +858,11 @@ body.faq-only.faq-light .empty-state { color: var(--text-muted); }
 const HOSTED_URL = window.location.href.split('?')[0];
 
 const DAYS = [
-  { label:'Thu Apr 30', value:'Thursday, April 30' },
-  { label:'Fri May 1',  value:'Friday, May 1'       },
-  { label:'Sat May 2',  value:'Saturday, May 2'     },
-  { label:'Sun May 3',  value:'Sunday, May 3'       },
+  { label:'Weekend Activities', value:'Weekend Activities' },
+  { label:'Thu Apr 29', value:'Thursday, April 29' },
+  { label:'Fri Apr 30', value:'Friday, April 30' },
+  { label:'Sat May 1', value:'Saturday, May 1' },
+  { label:'Sun May 2', value:'Sunday, May 2' },
 ];
 const REUNION_CLASSES = ['1977','1982','1987','1992','1997','2002','2007','2012'];
 const ALL_CLASS_TAGS  = ['All Alumni', 'Campus-Wide', ...REUNION_CLASSES];
@@ -1053,6 +1055,7 @@ function parseMonday(data) {
         classes: classArr.length ? classArr : ['Campus-Wide'],
         type: subLabel,
         desc,
+        dayOrder: Number(cv['numeric_mm76yvx']) || 0,
       };
     }).filter(e => e.title);
   } catch(err) {
@@ -1191,7 +1194,7 @@ function visibleEvents() {
 
 /* ── TIME SORT ── */
 function timeToMinutes(t) {
-  if (!t || t === 'TBA') return -1; // TBA sorts to top
+  if (!t || /^(TBA|TBD|All day)$/i.test(t)) return -1;
   const clean = t.replace(/\u00a0/g, ' ').trim();
   const m = clean.match(/(\d+):(\d+)\s*(AM|PM)/i);
   if (!m) return 9999;
@@ -1218,7 +1221,8 @@ function render() {
   const orderedDays = dayOrder.filter(d => byDay[d]);
 
   container.innerHTML = orderedDays.map(day => {
-    const evs = byDay[day].sort((a, b) => timeToMinutes(a.start) - timeToMinutes(b.start));
+    const evs = byDay[day].sort((a, b) => timeToMinutes(a.start) - timeToMinutes(b.start) ||
+      (a.dayOrder || 0) - (b.dayOrder || 0));
     return `<div class="day-group">
       <div class="day-heading">${day}<span class="day-count">${evs.length} event${evs.length!==1?'s':''}</span></div>
       ${evs.map(renderCard).join('')}
@@ -1441,7 +1445,8 @@ function exportCalendar() {
   function toICSTime(dateStr, timeStr) {
     const ymd = DATE_MAP[dateStr];
     if (!ymd) return null;
-    if (!timeStr || timeStr === 'TBA') return ymd;
+    if (/^(TBA|TBD)$/i.test(timeStr || '')) return null;
+    if (!timeStr) return ymd;
     const m = timeStr.match(/(\d+):(\d+)\s*(AM|PM)/i);
     if (!m) return ymd;
     let h = parseInt(m[1]), min = parseInt(m[2]);
