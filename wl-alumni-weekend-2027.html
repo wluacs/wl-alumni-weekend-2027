@@ -8,6 +8,7 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
+  --c-family: #2e7d5e;
   /* Brand */
   --sky:        #1989dd;
   --sky-light:  #d8edfc;
@@ -133,7 +134,7 @@ body.public-mode .admin-panel { display: none !important; }
 .pill.p-cat-fitness  { background: var(--c-fitness);     color: #fff; border-color: var(--c-fitness);     font-weight: 500; }
 .pill.p-cat-sport    { background: var(--c-sport-dk);    color: #fff; border-color: var(--c-sport-dk);    font-weight: 500; }
 .pill.p-cat-allday   { background: var(--c-allday);      color: #fff; border-color: var(--c-allday);      font-weight: 500; }
-.pill.p-cat-family  { background: #2e7d5e;             color: #fff; border-color: #2e7d5e;             font-weight: 500; }
+.pill.p-cat-family  { background: var(--c-family);     color: #fff; border-color: var(--c-family);             font-weight: 500; }
 
 /* ═══════════════════════════════════════
    LEGEND
@@ -200,6 +201,7 @@ body.public-mode .admin-panel { display: none !important; }
 .hd-class    { background: var(--c-class);    }
 .hd-affinity { background: var(--c-affinity); }
 .hd-fitness  { background: var(--c-fitness);  }
+.hd-family   { background: var(--c-family);   }
 .hd-allday   { background: var(--c-allday);   }
 
 .hd-sport { background: var(--c-sport); color: var(--c-sport-dk); }
@@ -236,6 +238,7 @@ body.public-mode .admin-panel { display: none !important; }
 .ctag-class    { background: var(--c-class-bg);    color: var(--c-class);       }
 .ctag-affinity { background: var(--c-affinity-bg); color: var(--c-affinity);    }
 .ctag-fitness  { background: var(--c-fitness-bg);  color: var(--c-fitness);     }
+.ctag-family   { background: #e8f4ee;             color: var(--c-family);      }
 .ctag-sport    { background: var(--c-sport-bg);    color: var(--c-sport-dk);    }
 .ctag-allday   { background: var(--c-allday-bg);   color: var(--c-allday);      }
 .ctag-allalum  { background: var(--navy-light);    color: var(--navy);          }
